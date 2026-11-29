@@ -60,7 +60,6 @@ class Client:
         self.misc = Misc(self)
         self.omnichain = Omnichain(self)
         self.simulation = Simulation(self)
-        self.system = System(self)
         self.user = User(self)
         self.verification = Verification(self)
         self.wallet = Wallet(self)
@@ -115,6 +114,7 @@ class AccountMerchant:
     def __init__(self, client: Client):
         self._client = client
         self.product = AccountMerchantProduct(client)
+        self.product_policy = AccountMerchantProductPolicy(client)
         self.team = AccountMerchantTeam(client)
 
     def resend_webhook(self, body: dict | None = None) -> dict[str, Any]:
@@ -154,6 +154,65 @@ class AccountMerchantProductSubscription:
 
     def initiate(self, body: dict | None = None) -> dict[str, Any]:
         return self._client.request('POST', 'account/merchant/product/subscription/initiate', body or {}, True)
+
+
+class AccountMerchantProductPolicy:
+    def __init__(self, client: Client):
+        self._client = client
+        self.actor = AccountMerchantProductPolicyActor(client)
+        self.coverage = AccountMerchantProductPolicyCoverage(client)
+        self.request = AccountMerchantProductPolicyRequest(client)
+
+    def enable(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/enable', body or {}, True)
+
+    def update(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/update', body or {}, True)
+
+    def view(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/view', body or {}, True)
+
+
+class AccountMerchantProductPolicyActor:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def add(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/actor/add', body or {}, True)
+
+    def remove(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/actor/remove', body or {}, True)
+
+    def view(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/actor/view', body or {}, True)
+
+
+class AccountMerchantProductPolicyCoverage:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def add(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/coverage/add', body or {}, True)
+
+    def remove(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/coverage/remove', body or {}, True)
+
+    def view(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/coverage/view', body or {}, True)
+
+
+class AccountMerchantProductPolicyRequest:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def approve(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/request/approve', body or {}, True)
+
+    def reject(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/request/reject', body or {}, True)
+
+    def view(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'account/merchant/product-policy/request/view', body or {}, True)
 
 
 class AccountMerchantTeam:
@@ -278,9 +337,117 @@ class Misc:
 class Omnichain:
     def __init__(self, client: Client):
         self._client = client
+        self.lending = OmnichainLending(client)
+        self.staking = OmnichainStaking(client)
         self.storage = OmnichainStorage(client)
         self.tokenization = OmnichainTokenization(client)
         self.wallet = OmnichainWallet(client)
+
+
+class OmnichainLending:
+    def __init__(self, client: Client):
+        self._client = client
+        self.protocols = OmnichainLendingProtocols(client)
+        self.system = OmnichainLendingSystem(client)
+
+    def borrow(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/borrow', body or {}, True)
+
+    def position(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/position', body or {}, True)
+
+    def positions(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/positions', body or {}, True)
+
+    def repay(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/repay', body or {}, True)
+
+    def supply(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/supply', body or {}, True)
+
+    def transactions(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/transactions', body or {}, True)
+
+    def withdraw(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/withdraw', body or {}, True)
+
+
+class OmnichainLendingProtocols:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def info(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/protocols/info', body or {}, True)
+
+    def list(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/protocols/list', body or {}, True)
+
+    def register(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/protocols/register', body or {}, True)
+
+
+class OmnichainLendingSystem:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def capabilities(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/system/capabilities', body or {}, True)
+
+    def chains(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/lending/system/chains', body or {}, True)
+
+
+class OmnichainStaking:
+    def __init__(self, client: Client):
+        self._client = client
+        self.protocols = OmnichainStakingProtocols(client)
+        self.system = OmnichainStakingSystem(client)
+
+    def claim_rewards(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/claim-rewards', body or {}, True)
+
+    def position(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/position', body or {}, True)
+
+    def positions(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/positions', body or {}, True)
+
+    def stake(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/stake', body or {}, True)
+
+    def transactions(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/transactions', body or {}, True)
+
+    def unstake(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/unstake', body or {}, True)
+
+    def withdraw(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/withdraw', body or {}, True)
+
+
+class OmnichainStakingProtocols:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def info(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/protocols/info', body or {}, True)
+
+    def list(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/protocols/list', body or {}, True)
+
+    def register(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/protocols/register', body or {}, True)
+
+
+class OmnichainStakingSystem:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def capabilities(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/system/capabilities', body or {}, True)
+
+    def chains(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/staking/system/chains', body or {}, True)
 
 
 class OmnichainStorage:
@@ -537,6 +704,7 @@ class OmnichainTokenizationStandards:
         self._client = client
         self.erc1155 = OmnichainTokenizationStandardsErc1155(client)
         self.erc20 = OmnichainTokenizationStandardsErc20(client)
+        self.erc3643 = OmnichainTokenizationStandardsErc3643(client)
         self.erc721 = OmnichainTokenizationStandardsErc721(client)
         self.sep41 = OmnichainTokenizationStandardsSep41(client)
 
@@ -615,6 +783,56 @@ class OmnichainTokenizationStandardsErc20:
 
     def unpause(self, body: dict | None = None) -> dict[str, Any]:
         return self._client.request('POST', 'omnichain/tokenization/standards/erc20/unpause', body or {}, True)
+
+
+class OmnichainTokenizationStandardsErc3643:
+    def __init__(self, client: Client):
+        self._client = client
+
+    def balance(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/balance', body or {}, True)
+
+    def burn(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/burn', body or {}, True)
+
+    def can_transfer(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/can-transfer', body or {}, True)
+
+    def claim_issue(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/claim-issue', body or {}, True)
+
+    def claim_revoke(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/claim-revoke', body or {}, True)
+
+    def deploy(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/deploy', body or {}, True)
+
+    def forced_transfer(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/forced-transfer', body or {}, True)
+
+    def identity_delete(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/identity-delete', body or {}, True)
+
+    def identity_register(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/identity-register', body or {}, True)
+
+    def identity_update(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/identity-update', body or {}, True)
+
+    def info(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/info', body or {}, True)
+
+    def is_verified(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/is-verified', body or {}, True)
+
+    def mint(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/mint', body or {}, True)
+
+    def transactions(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/transactions', body or {}, True)
+
+    def transfer(self, body: dict | None = None) -> dict[str, Any]:
+        return self._client.request('POST', 'omnichain/tokenization/standards/erc3643/transfer', body or {}, True)
 
 
 class OmnichainTokenizationStandardsErc721:
@@ -865,35 +1083,6 @@ class SimulationTransfer:
 
     def initiated_order(self, body: dict | None = None) -> dict[str, Any]:
         return self._client.request('POST', 'simulation/transfer/initiated-order', body or {}, True)
-
-
-class System:
-    def __init__(self, client: Client):
-        self._client = client
-        self.merchant = SystemMerchant(client)
-
-
-class SystemMerchant:
-    def __init__(self, client: Client):
-        self._client = client
-        self.product_setting = SystemMerchantProductSetting(client)
-
-
-class SystemMerchantProductSetting:
-    def __init__(self, client: Client):
-        self._client = client
-
-    def add(self, body: dict | None = None) -> dict[str, Any]:
-        return self._client.request('POST', 'system/merchant/product-setting/add', body or {}, True)
-
-    def delete(self, body: dict | None = None) -> dict[str, Any]:
-        return self._client.request('POST', 'system/merchant/product-setting/delete', body or {}, True)
-
-    def update(self, body: dict | None = None) -> dict[str, Any]:
-        return self._client.request('POST', 'system/merchant/product-setting/update', body or {}, True)
-
-    def view(self, body: dict | None = None) -> dict[str, Any]:
-        return self._client.request('POST', 'system/merchant/product-setting/view', body or {}, True)
 
 
 class User:
